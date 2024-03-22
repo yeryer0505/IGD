@@ -34,7 +34,7 @@ public class MovingPlatforms : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
 {
-    if (collision.gameObject.CompareTag("MovingPlatform"))
+    if (collision.gameObject.name == "MovingPlatform")
     {
         this.transform.parent = collision.transform;
     }
@@ -42,7 +42,7 @@ public class MovingPlatforms : MonoBehaviour
 
 void OnCollisionExit2D(Collision2D collision)
 {
-    if (collision.gameObject.CompareTag("MovingPlatform"))
+    if (collision.gameObject.name == "MovingPlatform")
     {
         this.transform.parent = null;
     }
