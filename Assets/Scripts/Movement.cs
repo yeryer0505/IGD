@@ -71,11 +71,31 @@ public class Movement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground")||collision.gameObject.CompareTag("MovingPlatform"))
+        {
+            // Iterate through all contact points
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                // Check if the normal of the contact point is roughly pointing upwards
+                if (contact.normal.y > 0.5) // Adjust the value based on your needs, 0.5 ensures a mostly upward direction
+                {
+                    isGrounded = true;
+                    jumpCount = 0; // Reset the jump count when the player is on top of the ground
+                    hasDashed = false; // Reset the dash ability when the player is on top of the ground
+                    break; // Exit the loop as we found a contact point indicating we're on top of the ground
+                }
+            }
+        }
+    }
+
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (collider.gameObject.CompareTag("Ladder"))
         {
             isGrounded = true;
-            jumpCount = 0; // Reset the jump count when the player touches the ground
-            hasDashed = false; // Reset the dash ability when the player touches the ground
+            jumpCount = 0; // Reset the jump count when the player touches the ground or ladder
+            hasDashed = false; // Reset the dash ability when the player touches the ground or ladder
         }
     }
 }
