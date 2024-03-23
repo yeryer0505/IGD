@@ -9,6 +9,14 @@ public class Movement : MonoBehaviour
     public float dashSpeed = 20f; // Speed of the dash
     public float dashTime = 0.2f; // Duration of the dash
 
+    // Speed boost variables
+    private float originalMoveSpeed;
+    private float originalJumpForce;
+    private float originalDashSpeed;
+
+
+    private bool speedBoostActive = false; // Track if the speed boost is active
+
     private Rigidbody2D rb;
     private bool isGrounded = false;
     private int jumpCount = 0;
@@ -18,6 +26,11 @@ public class Movement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        // Store original values
+        originalMoveSpeed = moveSpeed;
+        originalJumpForce = jumpForce;
+        originalDashSpeed = dashSpeed;
+
     }
 
     void Update()
@@ -71,31 +84,37 @@ public class Movement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground")||collision.gameObject.CompareTag("MovingPlatform"))
-        {
-            // Iterate through all contact points
-            foreach (ContactPoint2D contact in collision.contacts)
-            {
-                // Check if the normal of the contact point is roughly pointing upwards
-                if (contact.normal.y > 0.5) // Adjust the value based on your needs, 0.5 ensures a mostly upward direction
-                {
-                    isGrounded = true;
-                    jumpCount = 0; // Reset the jump count when the player is on top of the ground
-                    hasDashed = false; // Reset the dash ability when the player is on top of the ground
-                    break; // Exit the loop as we found a contact point indicating we're on top of the ground
-                }
-            }
-        }
-    }
-
-
-    private void OnTriggerEnter2D(Collider2D collider)
-    {
-        if (collider.gameObject.CompareTag("Ladder"))
+        if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
-            jumpCount = 0; // Reset the jump count when the player touches the ground or ladder
-            hasDashed = false; // Reset the dash ability when the player touches the ground or ladder
+            jumpCount = 0; // Reset the jump count when the player touches the ground
+            hasDashed = false; // Reset the dash ability when the player touches the ground
         }
     }
-}
+    public void ApplySpeedBoost(float duration)
+    {
+        if (!speedBoostActive)
+        {
+            // 1.5x the player's movement capabilities
+            speedBoostActive = true;
+            moveSpeed *= 1.5f;
+            jumpForce *= 1.5f;
+            dashSpeed *= 1.5f;
+
+
+            // Start coroutine to end the boost after the duration
+            StartCoroutine(EndSpeedBoost(duration));
+        }
+    }
+
+        IEnumerator EndSpeedBoost(float duration)
+        {
+            yield return new WaitForSeconds(duration);
+
+            // Revert to original speeds after the boost ends
+            moveSpeed = originalMoveSpeed;
+            jumpForce = originalJumpForce;
+            dashSpeed = originalDashSpeed;
+            speedBoostActive = false;
+        }
+    }
