@@ -5,59 +5,47 @@ using UnityEngine;
 public class MobBehavior : MonoBehaviour
 {
     public float speed = 4f;
-    public float distance = 6f;
+    public float distance = 8f;
 
     private Rigidbody2D rb;
-    private Vector2 startPosition;
-    private Vector2 targetPosition;
+    private float traveledDistance = 0f;
     private bool movingLeft = true;
-    private Transform childTransform;
-
 
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        startPosition = transform.position;
-        targetPosition = startPosition - Vector2.right * distance;
-        Debug.Log(startPosition.x);
-        Debug.Log(targetPosition.x);
-
-        childTransform = transform.GetChild(0); 
     }
 
     // Update is called once per frame
     void Update()
     {
-        // Move the enemy to the left until it reaches target position
-        if (movingLeft)
-        {
-            rb.velocity = new Vector2(-speed, rb.velocity.y);
-            if (transform.position.x <= targetPosition.x)
-            {
-                targetPosition = startPosition;
-                FlipSprite();
-                movingLeft = false;
-            }
-        }
-        // Move the enemy to the right until it reaches starting position
-        else
-        {
-            rb.velocity = new Vector2(speed, rb.velocity.y);
-            if (transform.position.x >= targetPosition.x)
-            {
-                targetPosition = startPosition - Vector2.right * distance;
-                FlipSprite();
-                movingLeft = true;
-            }
-        }
+        Move();
+    }
 
-        // Move parent object to match child's position
-        transform.position = childTransform.position;
+    // Controls enemy movement
+    private void Move()
+    {
+        // Move enemy either left or right
+        if (movingLeft)
+            rb.velocity = new Vector2(-speed, rb.velocity.y);
+        else if (!movingLeft)
+            rb.velocity = new Vector2(speed, rb.velocity.y);
+
+        // Update total distance travelled
+        traveledDistance += speed * Time.deltaTime;
+
+        // Swap moving direction once target distance reached
+        if (traveledDistance > distance)
+        {
+            FlipSprite();
+            movingLeft = !movingLeft;
+            traveledDistance = 0f;
+        }
     }
 
     // Flips the sprite facing
-    void FlipSprite()
+    private void FlipSprite()
     {
         Vector3 localScale = transform.localScale;
         localScale.x *= -1f;
