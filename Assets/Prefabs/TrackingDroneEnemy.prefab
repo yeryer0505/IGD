@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 690680715261192826}
   - component: {fileID: 5625202470258579999}
   - component: {fileID: 3496593894790875237}
-  - component: {fileID: 3809460243688405573}
+  - component: {fileID: 3065987337515428716}
   m_Layer: 0
   m_Name: TrackingDroneEnemy
   m_TagString: Mob
@@ -64,7 +64,7 @@ Transform:
   m_LocalScale: {x: 0.34, y: 0.34, z: 0.34}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 5471760780665229934}
+  - {fileID: 8137430739209396169}
   - {fileID: 5025862475687892985}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -106,8 +106,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 658760529
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 7ae15441b30d6b547a8348cedc08a234, type: 3}
   m_Color: {r: 0, g: 1, b: 0.9226117, a: 1}
@@ -166,8 +166,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!58 &3809460243688405573
-CircleCollider2D:
+--- !u!60 &3065987337515428716
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -198,10 +198,32 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.09421443, y: -0.07919108}
-  serializedVersion: 2
-  m_Radius: 1.5987478
---- !u!1 &7641979024710128183
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 15.625, y: 15.625}
+    newSize: {x: 15.625, y: 15.625}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 1.4435866, y: 1.1608475}
+      - {x: 1.4435064, y: -0.79435337}
+      - {x: 0.5302588, y: -1.6116289}
+      - {x: -0.7054451, y: -1.6154435}
+      - {x: -1.6045327, y: -0.9139384}
+      - {x: -1.628181, y: 1.2056377}
+      - {x: -3.20341, y: 2.7280276}
+      - {x: -3.1970427, y: 3.580963}
+      - {x: -2.9761522, y: 3.7485807}
+      - {x: 2.5710208, y: 3.7671454}
+      - {x: 2.8261566, y: 3.5312285}
+      - {x: 2.8126009, y: 2.7506642}
+  m_UseDelaunayMesh: 0
+--- !u!1 &8194894711417182824
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -209,37 +231,37 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5471760780665229934}
-  - component: {fileID: 5137025701769187792}
+  - component: {fileID: 8137430739209396169}
+  - component: {fileID: 1412534115212718218}
   m_Layer: 0
-  m_Name: DroneHitbox
+  m_Name: Hitbox
   m_TagString: MobHitbox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5471760780665229934
+--- !u!4 &8137430739209396169
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7641979024710128183}
+  m_GameObject: {fileID: 8194894711417182824}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.01, y: 3.07, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6065590798394378574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &5137025701769187792
-CapsuleCollider2D:
+--- !u!61 &1412534115212718218
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7641979024710128183}
+  m_GameObject: {fileID: 8194894711417182824}
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
@@ -265,6 +287,16 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.0855991, y: 0.07902894}
-  m_Size: {x: 5.2545567, y: 2.3962686}
-  m_Direction: 1
+  m_Offset: {x: -0.21488094, y: 4.1240416}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 5.644249, y: 0.4875927}
+  m_EdgeRadius: 0
