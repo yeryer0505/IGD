@@ -1,6 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Movement : MonoBehaviour
 {
@@ -9,28 +9,20 @@ public class Movement : MonoBehaviour
     public float dashSpeed = 20f; // Speed of the dash
     public float dashTime = 0.2f; // Duration of the dash
 
-    // Speed boost variables
-    private float originalMoveSpeed;
-    private float originalJumpForce;
-    private float originalDashSpeed;
-
-
-    private bool speedBoostActive = false; // Track if the speed boost is active
-
     private Rigidbody2D rb;
     private bool isGrounded = false;
     private int jumpCount = 0;
     private bool hasDashed = false; // Track if the player has dashed
     private float lastHorizontalInput = 0; // Track the last direction of horizontal input
 
+    private int coinCount = 0; // Variable to count collected coins
+
+    private Vector3 originalScale; // Original scale of the player
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        // Store original values
-        originalMoveSpeed = moveSpeed;
-        originalJumpForce = jumpForce;
-        originalDashSpeed = dashSpeed;
-
+        originalScale = transform.localScale; // Store the original scale
     }
 
     void Update()
@@ -46,6 +38,16 @@ public class Movement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
         {
             StartCoroutine(Dash());
+        }
+
+        // Flip the player sprite based on movement direction
+        if (moveInput > 0)
+        {
+            transform.localScale = originalScale; // Set original scale (facing right)
+        }
+        else if (moveInput < 0)
+        {
+            transform.localScale = new Vector3(-originalScale.x, originalScale.y, originalScale.z); // Flip horizontally (facing left)
         }
     }
 
@@ -84,37 +86,50 @@ public class Movement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("MovingPlatform"))
+        {
+            // Iterate through all contact points
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                // Check if the normal of the contact point is roughly pointing upwards
+                if (contact.normal.y > 0.5) // Adjust the value based on your needs, 0.5 ensures a mostly upward direction
+                {
+                    isGrounded = true;
+                    jumpCount = 0; // Reset the jump count when the player is on top of the ground
+                    hasDashed = false; // Reset the dash ability when the player is on top of the ground
+                    break; // Exit the loop as we found a contact point indicating we're on top of the ground
+                }
+            }
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (collider.gameObject.CompareTag("Ladder"))
         {
             isGrounded = true;
-            jumpCount = 0; // Reset the jump count when the player touches the ground
-            hasDashed = false; // Reset the dash ability when the player touches the ground
+            jumpCount = 0; // Reset the jump count when the player touches the ground or ladder
+            hasDashed = false; // Reset the dash ability when the player touches the ground or ladder
+        }
+        else if (collider.gameObject.CompareTag("Coin"))
+        {
+            // Collect the coin
+            CoinTrigger coin = collider.gameObject.GetComponent<CoinTrigger>();
+            if (coin != null)
+            {
+                coin.OnCollect();
+            }
+            Destroy(collider.gameObject, 0.3f);
+            coinCount++; // Increment the coin count
+            Debug.Log("Coins collected: " + coinCount); // Log the number of collected coins
+            // Add logic for scoring or any other action upon collecting a coin
         }
     }
-    public void ApplySpeedBoost(float duration)
+
+    public void Die()
     {
-        if (!speedBoostActive)
-        {
-            // 1.5x the player's movement capabilities
-            speedBoostActive = true;
-            moveSpeed *= 1.5f;
-            jumpForce *= 1.5f;
-            dashSpeed *= 1.5f;
-
-
-            // Start coroutine to end the boost after the duration
-            StartCoroutine(EndSpeedBoost(duration));
-        }
+        Debug.Log("Player died. Restarting level...");
+        // Reload the current scene to restart the level
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
-
-        IEnumerator EndSpeedBoost(float duration)
-        {
-            yield return new WaitForSeconds(duration);
-
-            // Revert to original speeds after the boost ends
-            moveSpeed = originalMoveSpeed;
-            jumpForce = originalJumpForce;
-            dashSpeed = originalDashSpeed;
-            speedBoostActive = false;
-        }
-    }
+}
