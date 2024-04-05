@@ -21,9 +21,15 @@ public class ProjectileBehavior : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag != "Projectile")
+        if (collision.gameObject.tag != "Projectile" && collision.gameObject.tag != "Mob")
         {
             Destroy(gameObject); // Destroys itself on collision
+        }
+
+        // Ignore collisions if colliding with projectile or mob
+        if (collision.gameObject.tag == "Mob" || collision.gameObject.tag == "Projectile")
+        {
+            Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true);
         }
     }
 }

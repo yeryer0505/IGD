@@ -8,7 +8,7 @@ public class DroneBehavior : MonoBehaviour
     public bool HorizontalMovement = false;
     public bool VerticalMovement = false;
     public float moveSpeed = 3f; 
-    public float moveDistance = 4f;
+    public float moveDistance = 6f;
     public float attackDelay = 1f;
 
     public ProjectileBehavior projectile;
@@ -81,6 +81,10 @@ public class DroneBehavior : MonoBehaviour
     // Creates laser bullet projectiles
     private void RangedAttack()
     {
-        Instantiate(projectile, projectileSource.position, transform.rotation);
+        // Instantiate the projectile GameObject
+        GameObject newProjectile = Instantiate(projectile.gameObject, projectileSource.position, transform.rotation);
+
+        // Set the parent of the new projectile to this drone
+        newProjectile.transform.parent = transform;
     }
 }

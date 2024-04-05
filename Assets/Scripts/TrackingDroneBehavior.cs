@@ -7,7 +7,7 @@ public class TrackingDroneBehavior : MonoBehaviour
 {
     public bool HorizontalMovement = false;
     public bool VerticalMovement = false;
-    public float moveSpeed = 3f; 
+    public float moveSpeed = 2f; 
     public float moveDistance = 4f;
     public float attackDelay = 1.5f;
 
@@ -81,6 +81,26 @@ public class TrackingDroneBehavior : MonoBehaviour
     // Creates laser bullet projectiles
     private void RangedAttack()
     {
-        Instantiate(projectile, projectileSource.position, transform.rotation);
+        // Instantiate the projectile GameObject
+        GameObject newProjectile = Instantiate(projectile.gameObject, projectileSource.position, transform.rotation);
+
+        // Set the parent of the new projectile to this drone
+        newProjectile.transform.parent = transform;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // Destroy drone when dashed into
+        if (collision.gameObject.tag == "Player")
+        {
+            Movement playerMovement = collision.gameObject.GetComponent<Movement>();
+
+            if (playerMovement.isDashing)
+            {
+                gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour when hit
+                Destroy(gameObject.GetComponent<Collider2D>()); // Destroy enemy collider so player can dash through
+                Destroy(gameObject, (float)0.25); // Destroy enemy after a short delay
+            }
+        }
     }
 }
