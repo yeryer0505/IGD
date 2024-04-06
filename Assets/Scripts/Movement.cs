@@ -8,6 +8,8 @@ public class Movement : MonoBehaviour
     public float jumpForce = 10f;
     public float dashSpeed = 20f; // Speed of the dash
     public float dashTime = 0.2f; // Duration of the dash
+    public bool isDashing = false; // Track if the player is currently dashing
+    public bool isInvincible = false; // Track if the player is current invincible
 
     private Rigidbody2D rb;
     private bool isGrounded = false;
@@ -35,6 +37,7 @@ public class Movement : MonoBehaviour
 
         Move(moveInput);
         Jump();
+
         if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
         {
             StartCoroutine(Dash());
@@ -71,16 +74,20 @@ public class Movement : MonoBehaviour
 
     IEnumerator Dash()
     {
-        if (!isGrounded && !hasDashed)
+        if (!hasDashed)
         {
+            isInvincible = true;
             float startTime = Time.time; // Time when the dash starts
             while (Time.time < startTime + dashTime)
             {
+                isDashing = true;
                 rb.velocity = new Vector2(dashSpeed * lastHorizontalInput, rb.velocity.y);
                 yield return null; // Wait for the next frame
             }
-
             hasDashed = true;
+            yield return new WaitForSeconds(0.2f);
+            isDashing = false;
+            isInvincible = false;
         }
     }
 
@@ -99,6 +106,23 @@ public class Movement : MonoBehaviour
                     hasDashed = false; // Reset the dash ability when the player is on top of the ground
                     break; // Exit the loop as we found a contact point indicating we're on top of the ground
                 }
+            }
+        }
+
+        // Reset jump count & dash whenever enemy is touched (incase you kill it)
+        if (collision.gameObject.CompareTag("Mob"))
+        {
+            isGrounded = true;
+            jumpCount = 0;
+            hasDashed = false;
+        }
+
+        // Kill Player when hit by enemy
+        if (collision.gameObject.CompareTag("Mob") || collision.gameObject.CompareTag("Projectile"))
+        {
+            if (!isInvincible && collision.collider.gameObject.transform.tag != "MobHitbox")
+            {
+                Die();
             }
         }
     }

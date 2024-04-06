@@ -12,7 +12,6 @@ public class TrackingProjectileBehavior : MonoBehaviour
     private Transform player; // Reference to player's location
     private float traveledDistance = 0f; // Distance projectile has traveled
     private Vector3 direction;
-    private bool isCollidingWithMob = false; // For tracking when to disable collisions
 
     // Start is called before the first frame update
     void Start()
