@@ -13,7 +13,7 @@ public class CollectSpeedBoost : MonoBehaviour
             Movement playerMovement = other.GetComponent<Movement>();
             if (playerMovement != null)
             {
-                playerMovement.ApplySpeedBoost(boostDuration);
+                //playerMovement.ApplySpeedBoost(boostDuration);
             }
             Destroy(gameObject); // Destroy the speed boost object
         }

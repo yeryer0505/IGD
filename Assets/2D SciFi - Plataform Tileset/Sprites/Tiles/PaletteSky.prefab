@@ -25,13 +25,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5527066452800581755}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6369912322156215567}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1839735485 &6794744269146460083
 Tilemap:
@@ -5497,7 +5497,7 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: c44beecf05dd74f82bddce0ae96e9a75, type: 2}
   - m_RefCount: 1
-    m_Data: {fileID: 11400000, guid: eb4df88f61ecb445b9507d61dbc8e218, type: 2}
+    m_Data: {fileID: 11400000, guid: 34c9baac3da064a4e8c1ffadf2a1b6a5, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: dde5f6cd3b6db4e88959d9a409fcb864, type: 2}
   - m_RefCount: 1
@@ -6506,7 +6506,7 @@ Tilemap:
   - m_RefCount: 1
     m_Data: {fileID: 539710983, guid: ccb95893586af4252add8842ae77206e, type: 3}
   - m_RefCount: 1
-    m_Data: {fileID: -206566482, guid: ccb95893586af4252add8842ae77206e, type: 3}
+    m_Data: {fileID: 21300000, guid: 3ff086f89985e4e88aca31f32e933301, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 406157167, guid: ccb95893586af4252add8842ae77206e, type: 3}
   - m_RefCount: 1
@@ -7220,6 +7220,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8352960990033838205}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -7227,7 +7228,6 @@ Transform:
   m_Children:
   - {fileID: 4258084099840730420}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &5920565452730649273
 Grid:
@@ -7241,7 +7241,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &5088097794009924790
+--- !u!114 &7013907525179742618
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
