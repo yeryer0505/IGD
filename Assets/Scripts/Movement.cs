@@ -12,6 +12,7 @@ public class Movement : MonoBehaviour
     public bool isInvincible = false; // Track if the player is current invincible
 
     private Rigidbody2D rb;
+    private TrailRenderer trail;
     private bool isGrounded = false;
     private int jumpCount = 0;
     private bool hasDashed = false; // Track if the player has dashed
@@ -24,7 +25,14 @@ public class Movement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        // Set up the trail renderer
+        trail = GetComponent<TrailRenderer>();
+        trail.time = dashTime;
+        trail.enabled = false;
+
         originalScale = transform.localScale; // Store the original scale
+
     }
 
     void Update()
@@ -80,12 +88,14 @@ public class Movement : MonoBehaviour
             float startTime = Time.time; // Time when the dash starts
             while (Time.time < startTime + dashTime)
             {
+                trail.enabled = true; // Make trail appear when dashing
                 isDashing = true;
                 rb.velocity = new Vector2(dashSpeed * lastHorizontalInput, rb.velocity.y);
                 yield return null; // Wait for the next frame
             }
             hasDashed = true;
             yield return new WaitForSeconds(0.2f);
+            trail.enabled = false;
             isDashing = false;
             isInvincible = false;
         }

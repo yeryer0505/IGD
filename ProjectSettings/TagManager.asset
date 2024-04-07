@@ -9,6 +9,8 @@ TagManager:
   - MobHitbox
   - Coin
   - MovingPlatform
+  - Mob
+  - Projectile
   layers:
   - Default
   - TransparentFX
@@ -43,9 +45,21 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: background_layer
+  - name: Background
     uniqueID: 121197337
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Ground
+    uniqueID: 1325893761
+    locked: 0
+  - name: Player
+    uniqueID: 2073552391
+    locked: 0
+  - name: Mobs
+    uniqueID: 1662873007
+    locked: 0
+  - name: Foreground
+    uniqueID: 2344987083
     locked: 0
