@@ -13,6 +13,7 @@ public class DroneBehavior : MonoBehaviour
 
     public ProjectileBehavior projectile;
     public Transform projectileSource;
+    public Animator animator; // Assign in the inspector.
 
     private Rigidbody2D rb;
     private float traveledDistance = 0f;
@@ -86,5 +87,35 @@ public class DroneBehavior : MonoBehaviour
 
         // Set the parent of the new projectile to this drone
         newProjectile.transform.parent = transform;
+    }
+
+    // Sequence of events for when enemy is destroyed
+    private void DestroySequence()
+    {
+        gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+        Destroy(gameObject, 0.3f); // Destroys the robot
+        animator.SetTrigger("Destroy"); // Triggers the destroy animation
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.name == "Player")
+        {
+            Debug.Log("Player has collided with the enemy's body.");
+            Movement playerScript = collision.gameObject.GetComponent<Movement>();
+
+            // Kill drone if dashed into
+            if (playerScript.isDashing)
+            {
+                Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true); // Disable collisions with player
+                gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour to red
+                Invoke("DestroySequence", 0.25f);
+            }
+            // Kill Player on collision if not dashing
+            else
+            {
+                playerScript.Die();
+            }
+        }
     }
 }

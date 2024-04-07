@@ -8,9 +8,10 @@ TagManager:
   - Ladder
   - MobHitbox
   - Coin
-  - MovingPlatform
   - Mob
   - Projectile
+  - Platform
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -54,11 +55,11 @@ TagManager:
   - name: Ground
     uniqueID: 1325893761
     locked: 0
-  - name: Player
-    uniqueID: 2073552391
-    locked: 0
   - name: Mobs
     uniqueID: 1662873007
+    locked: 0
+  - name: Player
+    uniqueID: 2073552391
     locked: 0
   - name: Foreground
     uniqueID: 2344987083

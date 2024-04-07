@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Parallax : MonoBehaviour
 {
-    public GameObject camera;
+    public new GameObject camera;
     public float parallaxEffect; // The higher the value, the slower the background moves (min = 0, max = 1)
     private float startPosX, startPosY;
 

@@ -10,12 +10,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7548506916353690877}
   - component: {fileID: 6995226739350769984}
-  - component: {fileID: 6885257219180480350}
-  - component: {fileID: 5902624481989592541}
   - component: {fileID: 6267932832752393861}
   - component: {fileID: 6337231457171313697}
-  - component: {fileID: 2249129263109678256}
   - component: {fileID: 4058478060503009020}
+  - component: {fileID: 6885257219180480350}
+  - component: {fileID: 5902624481989592541}
+  - component: {fileID: 2249129263109678256}
   - component: {fileID: 4610279663447609478}
   m_Layer: 0
   m_Name: Player
@@ -78,7 +78,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2073552391
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 970e3b5d59aeb4b828a631649e7c8a6e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -91,6 +91,49 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6267932832752393861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508728840816954048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09ba12e8c53988c458da80852b19467e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 9.5
+  jumpForce: 21
+  dashSpeed: 20
+  dashTime: 0.2
+  isDashing: 0
+  isInvincible: 0
+--- !u!114 &6337231457171313697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508728840816954048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebdc5fa4a17a06d4e87dcd71261a6dde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 6885257219180480350}
+--- !u!114 &4058478060503009020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508728840816954048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc93aba89c543f4eafb6fce7a0ab3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!50 &6885257219180480350
 Rigidbody2D:
   serializedVersion: 4
@@ -168,37 +211,6 @@ PolygonCollider2D:
       - {x: 0.11177925, y: -0.012290197}
       - {x: 0.10132118, y: 0.10624313}
   m_UseDelaunayMesh: 0
---- !u!114 &6267932832752393861
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1508728840816954048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09ba12e8c53988c458da80852b19467e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 9.5
-  jumpForce: 21
-  dashSpeed: 20
-  dashTime: 0.2
-  isDashing: 0
-  isInvincible: 0
---- !u!114 &6337231457171313697
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1508728840816954048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebdc5fa4a17a06d4e87dcd71261a6dde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rb: {fileID: 6885257219180480350}
 --- !u!95 &2249129263109678256
 Animator:
   serializedVersion: 5
@@ -220,18 +232,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4058478060503009020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1508728840816954048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cc93aba89c543f4eafb6fce7a0ab3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!96 &4610279663447609478
 TrailRenderer:
   serializedVersion: 3

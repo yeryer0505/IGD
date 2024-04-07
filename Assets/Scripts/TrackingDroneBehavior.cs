@@ -13,6 +13,7 @@ public class TrackingDroneBehavior : MonoBehaviour
 
     public TrackingProjectileBehavior projectile;
     public Transform projectileSource;
+    public Animator animator; 
 
     private Rigidbody2D rb;
     private float traveledDistance = 0f;
@@ -88,18 +89,32 @@ public class TrackingDroneBehavior : MonoBehaviour
         newProjectile.transform.parent = transform;
     }
 
+    // Sequence of events for when enemy is destroyed
+    private void DestroySequence()
+    {
+        gameObject.GetComponent<SpriteRenderer>().color = Color.white;
+        Destroy(gameObject, 0.3f); // Destroys the robot
+        animator.SetTrigger("Destroy"); // Triggers the destroy animation
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // Destroy drone when dashed into
-        if (collision.gameObject.tag == "Player")
+        if (collision.gameObject.name == "Player")
         {
-            Movement playerMovement = collision.gameObject.GetComponent<Movement>();
+            Debug.Log("Player has collided with the enemy's body.");
+            Movement playerScript = collision.gameObject.GetComponent<Movement>();
 
-            if (playerMovement.isDashing)
+            // Kill drone if dashed into
+            if (playerScript.isDashing)
             {
-                gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour when hit
-                Destroy(gameObject.GetComponent<Collider2D>()); // Destroy enemy collider so player can dash through
-                Destroy(gameObject, (float)0.25); // Destroy enemy after a short delay
+                Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true); // Disable collisions with player
+                gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour to red
+                Invoke("DestroySequence", 0.25f);
+            }
+            // Kill Player on collision if not dashing
+            else
+            {
+                playerScript.Die();
             }
         }
     }

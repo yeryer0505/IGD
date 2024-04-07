@@ -34,4 +34,15 @@ public class CarBehaviour : MonoBehaviour
             traveledDistance = 0f;
         }
     }
-}
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // Kills Player on collisions
+        if (collision.gameObject.name == "Player")
+        {
+            Debug.Log("Player has collided with the enemy's body.");
+            Movement playerScript = collision.gameObject.GetComponent<Movement>();
+            playerScript.Die();
+        }
+    }
+};

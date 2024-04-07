@@ -8,8 +8,9 @@ public class Movement : MonoBehaviour
     public float jumpForce = 10f;
     public float dashSpeed = 20f; // Speed of the dash
     public float dashTime = 0.2f; // Duration of the dash
-    public bool isDashing = false; // Track if the player is currently dashing
-    public bool isInvincible = false; // Track if the player is current invincible
+
+    [HideInInspector] public bool isDashing = false; // Track if the player is currently dashing
+    [HideInInspector] public bool isInvincible = false; // Track if the player is current invincible
 
     private Rigidbody2D rb;
     private TrailRenderer trail;
@@ -79,6 +80,15 @@ public class Movement : MonoBehaviour
             }
         }
     }
+    public void Die()
+    {
+        if (!isInvincible)
+        {
+            Debug.Log("Player died. Restarting level...");
+            // Reload the current scene to restart the level
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
 
     IEnumerator Dash()
     {
@@ -103,7 +113,7 @@ public class Movement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("MovingPlatform"))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Platform"))
         {
             // Iterate through all contact points
             foreach (ContactPoint2D contact in collision.contacts)
@@ -120,20 +130,11 @@ public class Movement : MonoBehaviour
         }
 
         // Reset jump count & dash whenever enemy is touched (incase you kill it)
-        if (collision.gameObject.CompareTag("Mob"))
+        if (collision.gameObject.CompareTag("Enemy"))
         {
             isGrounded = true;
             jumpCount = 0;
             hasDashed = false;
-        }
-
-        // Kill Player when hit by enemy
-        if (collision.gameObject.CompareTag("Mob") || collision.gameObject.CompareTag("Projectile"))
-        {
-            if (!isInvincible && collision.collider.gameObject.transform.tag != "MobHitbox")
-            {
-                Die();
-            }
         }
     }
 
@@ -158,12 +159,5 @@ public class Movement : MonoBehaviour
             Debug.Log("Coins collected: " + coinCount); // Log the number of collected coins
             // Add logic for scoring or any other action upon collecting a coin
         }
-    }
-
-    public void Die()
-    {
-        Debug.Log("Player died. Restarting level...");
-        // Reload the current scene to restart the level
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
