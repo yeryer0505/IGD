@@ -38,6 +38,7 @@ public class ProjectileBehavior : MonoBehaviour
         {
             Movement playerScript = collision.gameObject.GetComponent<Movement>();
             playerScript.Die();
+            Destroy(gameObject);
         }
     }
 }

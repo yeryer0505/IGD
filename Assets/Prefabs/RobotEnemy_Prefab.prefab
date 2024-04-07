@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 4440703350389910950}
   - component: {fileID: 528731695565434623}
-  - component: {fileID: 8201809242292261982}
   - component: {fileID: 4523349369398501336}
   - component: {fileID: 33478306177124207}
   - component: {fileID: 7231261803225918360}
   - component: {fileID: 57727020578333103}
+  - component: {fileID: 8201809242292261982}
   m_Layer: 0
   m_Name: RobotEnemy_Prefab
   m_TagString: Enemy
@@ -89,27 +89,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &8201809242292261982
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3112884420246350361}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7246601bf885a7142af8df6890ef1cc2, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &4523349369398501336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -243,3 +222,24 @@ PolygonCollider2D:
       - {x: -2.186483, y: 1.723343}
       - {x: 0.7896654, y: 1.7283481}
   m_UseDelaunayMesh: 0
+--- !u!95 &8201809242292261982
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3112884420246350361}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7246601bf885a7142af8df6890ef1cc2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

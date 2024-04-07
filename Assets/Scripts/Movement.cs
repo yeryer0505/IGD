@@ -1,13 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static Unity.IO.LowLevel.Unsafe.AsyncReadManagerMetrics;
 
 public class Movement : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
     public float dashSpeed = 20f; // Speed of the dash
-    public float dashTime = 0.2f; // Duration of the dash
+    public float dashTime = 0.3f; // Duration of the dash
 
     [HideInInspector] public bool isDashing = false; // Track if the player is currently dashing
     [HideInInspector] public bool isInvincible = false; // Track if the player is current invincible

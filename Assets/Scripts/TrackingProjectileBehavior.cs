@@ -53,11 +53,13 @@ public class TrackingProjectileBehavior : MonoBehaviour
             Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true);
         }
 
+
         // Kill player on collision
         if (collision.gameObject.tag == "Player")
         {
             Movement playerScript = collision.gameObject.GetComponent<Movement>();
             playerScript.Die();
+            Destroy(gameObject);
         }
     }
 }

@@ -41,10 +41,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6065590798394378574}
   - component: {fileID: 690680715261192826}
-  - component: {fileID: 1558979934868132464}
   - component: {fileID: 4629062453727489078}
   - component: {fileID: 3496593894790875237}
   - component: {fileID: 2969463824096597693}
+  - component: {fileID: 1558979934868132464}
   m_Layer: 0
   m_Name: DroneEnemy
   m_TagString: Enemy
@@ -120,27 +120,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!95 &1558979934868132464
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2284916859197083891}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7246601bf885a7142af8df6890ef1cc2, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &4629062453727489078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,3 +224,24 @@ PolygonCollider2D:
       - {x: 2.8261566, y: 3.5312285}
       - {x: 2.8126009, y: 2.7506642}
   m_UseDelaunayMesh: 0
+--- !u!95 &1558979934868132464
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2284916859197083891}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7246601bf885a7142af8df6890ef1cc2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
