@@ -132,8 +132,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60177a551d3d44b439e4a9b496ffc4ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HorizontalMovement: 1
-  VerticalMovement: 0
+  HorizontalMovement: 0
+  VerticalMovement: 1
   moveSpeed: 3
   moveDistance: 6
   attackDelay: 1.25
