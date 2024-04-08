@@ -37,7 +37,10 @@ public class ProjectileBehavior : MonoBehaviour
         if (collision.gameObject.tag == "Player")
         {
             Movement playerScript = collision.gameObject.GetComponent<Movement>();
-            playerScript.Die();
+            if (!playerScript.isInvincible)
+            {
+                playerScript.Die();
+            }
             Destroy(gameObject);
         }
     }

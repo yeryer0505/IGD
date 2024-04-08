@@ -19,10 +19,12 @@ public class Movement : MonoBehaviour
     private int jumpCount = 0;
     private bool hasDashed = false; // Track if the player has dashed
     private float lastHorizontalInput = 0; // Track the last direction of horizontal input
+    public static bool IsPlayerUndetectable { get; private set; }
 
     private int coinCount = 0; // Variable to count collected coins
 
     private Vector3 originalScale; // Original scale of the player
+    private Coroutine invincibilityCoroutine = null;
 
     void Start()
     {
@@ -80,6 +82,33 @@ public class Movement : MonoBehaviour
                 jumpCount++;
             }
         }
+    }
+    public void BecomeInvincible(float duration)
+    {
+        if (invincibilityCoroutine != null)
+        {
+            StopCoroutine(invincibilityCoroutine);
+        }
+        invincibilityCoroutine = StartCoroutine(InvincibilityDuration(duration));
+    }
+    public void SetUndetectable(bool undetectable, float duration)
+    {
+        StartCoroutine(ToggleUndetectability(undetectable, duration));
+    }
+
+    private IEnumerator ToggleUndetectability(bool undetectable, float duration)
+    {
+        IsPlayerUndetectable = undetectable;
+        yield return new WaitForSeconds(duration);
+        IsPlayerUndetectable = false;
+    }
+
+
+private IEnumerator InvincibilityDuration(float duration)
+    {
+        isInvincible = true;
+        yield return new WaitForSeconds(duration);
+        isInvincible = false;
     }
     public void Die()
     {

@@ -36,10 +36,13 @@ public class TrackingProjectileBehavior : MonoBehaviour
 
     private void TrackPlayerPosition()
     {
-        direction = (player.position - transform.position).normalized;
+        if (player != null && !Movement.IsPlayerUndetectable)
+        {
+            direction = (player.position - transform.position).normalized;
+        }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+        private void OnCollisionEnter2D(Collision2D collision)
     {
         // Destroys on collision with Environment
         if (collision.gameObject.tag == "Ground" || collision.gameObject.tag == "Platform")
