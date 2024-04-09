@@ -103,21 +103,18 @@ public class TrackingDroneBehavior : MonoBehaviour
         {
             Debug.Log("Player has collided with the enemy's body.");
             Movement playerScript = collision.gameObject.GetComponent<Movement>();
-            if (!playerScript.isInvincible)
-            {
 
-                // Kill drone if dashed into
-                if (playerScript.isDashing)
-                {
-                    Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true); // Disable collisions with player
-                    gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour to red
-                    Invoke("DestroySequence", 0.25f);
-                }
-                // Kill Player on collision if not dashing
-                else
-                {
-                    playerScript.Die();
-                }
+            // Kill drone if dashed into
+            if (playerScript.isDashing)
+            {
+                Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true); // Disable collisions with player
+                gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour to red
+                Invoke("DestroySequence", 0.25f);
+            }
+            // Kill Player on collision if not dashing
+            else
+            {
+                playerScript.Die();
             }
         }
     }

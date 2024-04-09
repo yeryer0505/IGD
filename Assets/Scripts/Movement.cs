@@ -83,6 +83,7 @@ public class Movement : MonoBehaviour
             }
         }
     }
+
     public void BecomeInvincible(float duration)
     {
         if (invincibilityCoroutine != null)
@@ -103,13 +104,13 @@ public class Movement : MonoBehaviour
         IsPlayerUndetectable = false;
     }
 
-
-private IEnumerator InvincibilityDuration(float duration)
+    private IEnumerator InvincibilityDuration(float duration)
     {
         isInvincible = true;
         yield return new WaitForSeconds(duration);
         isInvincible = false;
     }
+
     public void Die()
     {
         if (!isInvincible)
