@@ -2063,6 +2063,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 580018117048438459, guid: 2213dcde4fc8945a198a2ddcc95653d7, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 580018117048438459, guid: 2213dcde4fc8945a198a2ddcc95653d7, type: 3}
       propertyPath: m_SortingLayerID
       value: 164874899
       objectReference: {fileID: 0}

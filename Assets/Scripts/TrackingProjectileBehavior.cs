@@ -36,7 +36,7 @@ public class TrackingProjectileBehavior : MonoBehaviour
 
     private void TrackPlayerPosition()
     {
-        if (player != null && !Movement.IsPlayerUndetectable)
+        if (player != null)
         {
             direction = (player.position - transform.position).normalized;
         }
