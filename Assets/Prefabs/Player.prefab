@@ -105,8 +105,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 9.5
   jumpForce: 21
-  dashSpeed: 20
-  dashTime: 0.2
+  dashSpeed: 25
+  dashTime: 0.3
   isDashing: 0
   isInvincible: 0
 --- !u!114 &6337231457171313697

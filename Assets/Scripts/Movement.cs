@@ -32,7 +32,7 @@ public class Movement : MonoBehaviour
 
         // Set up the trail renderer
         trail = GetComponent<TrailRenderer>();
-        trail.time = dashTime;
+        trail.time = 0.2f;
         trail.enabled = false;
 
         originalScale = transform.localScale; // Store the original scale
