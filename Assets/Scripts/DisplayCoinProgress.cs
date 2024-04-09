@@ -13,6 +13,10 @@ public class DisplayCoinProgress : MonoBehaviour
         coinProgressText = GetComponent<TextMeshProUGUI>();
         UpdateCoinProgressText();
     }
+    private void Update()
+    {
+        UpdateCoinProgressText();
+    }
 
     void UpdateCoinProgressText()
     {

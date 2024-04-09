@@ -1107,8 +1107,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -749, y: -251.8}
-  m_SizeDelta: {x: 200, y: 55.4678}
+  m_AnchoredPosition: {x: -743.71466, y: -251.8}
+  m_SizeDelta: {x: 189.4294, y: 55.4678}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &505946219
 MonoBehaviour:
@@ -1122,7 +1122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab9b759f25215f440ac9d4186940c870, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  totalCoinsNeededToUnlockSkin: 10
+  totalCoinsNeededToUnlockSkin: 50
 --- !u!114 &505946220
 MonoBehaviour:
   m_ObjectHideFlags: 0
