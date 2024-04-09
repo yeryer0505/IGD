@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CollectSpeedBoost : MonoBehaviour
 {
-    public float boostDuration = 20f; // Duration of the speed boost
+    public float boostDuration = 10f; // Duration of the speed boost
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -13,7 +13,7 @@ public class CollectSpeedBoost : MonoBehaviour
             Movement playerMovement = other.GetComponent<Movement>();
             if (playerMovement != null)
             {
-                //playerMovement.ApplySpeedBoost(boostDuration);
+                playerMovement.ApplySpeedBoost(boostDuration);
             }
             Destroy(gameObject); // Destroy the speed boost object
         }
