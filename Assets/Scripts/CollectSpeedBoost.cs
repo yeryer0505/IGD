@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CollectSpeedBoost : MonoBehaviour
 {
-    public float boostDuration = 10f; // Duration of the speed boost
+    public float boostDuration = 8f; // Duration of the speed boost
 
     private void OnTriggerEnter2D(Collider2D other)
     {
