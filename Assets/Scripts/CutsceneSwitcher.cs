@@ -31,8 +31,9 @@ public class CutsceneSwitcher : MonoBehaviour
         for (float i = 0; i <= 1; i += Time.deltaTime)
         {
             fadeImage.color = new Color(0, 0, 0, i); // Gradually increase the alpha of the black image
-            yield return null;
+            yield return new WaitForSeconds(0.01667f);
         }
+        fadeImage.color = new Color(0, 0, 0, 1);
         yield return new WaitForSeconds(1.5f);
         SceneManager.LoadScene(targetScene); // Switch to the chosen cutscene
     }

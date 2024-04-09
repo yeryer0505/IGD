@@ -966,7 +966,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   camera: {fileID: 519420028}
-  parallaxEffect: 4
+  parallaxEffect: 0.4
 --- !u!114 &284586491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -980,7 +980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   camera: {fileID: 519420028}
-  parallaxEffect: 2
+  parallaxEffect: 0.25
 --- !u!114 &284586492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1238,6 +1238,10 @@ PlayableDirector:
   - key: {fileID: 480611606511646997, guid: cd88769cf3b3c5149a946f1fdbde7681, type: 2}
     value: {fileID: 1654675233}
   - key: {fileID: 2329533007508369485, guid: cd88769cf3b3c5149a946f1fdbde7681, type: 2}
+    value: {fileID: 2140132101}
+  - key: {fileID: -3538312511780178314, guid: cd88769cf3b3c5149a946f1fdbde7681, type: 2}
+    value: {fileID: 1654675233}
+  - key: {fileID: 6798295323663266343, guid: cd88769cf3b3c5149a946f1fdbde7681, type: 2}
     value: {fileID: 2140132101}
   m_ExposedReferences:
     m_References: []

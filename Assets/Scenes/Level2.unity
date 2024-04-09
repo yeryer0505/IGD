@@ -240,6 +240,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5482865140598042598, guid: b80b37960c36bda42b8f896bf77272d5, type: 3}
+      propertyPath: m_Size.y
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5482865140598042598, guid: b80b37960c36bda42b8f896bf77272d5, type: 3}
+      propertyPath: m_SortingLayer
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5482865140598042598, guid: b80b37960c36bda42b8f896bf77272d5, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 345378761
+      objectReference: {fileID: 0}
+    - target: {fileID: 5656472730723004109, guid: b80b37960c36bda42b8f896bf77272d5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.4
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3500634278094098746, guid: b80b37960c36bda42b8f896bf77272d5, type: 3}
     - {fileID: 580064507487910600, guid: b80b37960c36bda42b8f896bf77272d5, type: 3}
