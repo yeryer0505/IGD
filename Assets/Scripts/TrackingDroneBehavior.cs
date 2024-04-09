@@ -19,6 +19,7 @@ public class TrackingDroneBehavior : MonoBehaviour
     private float traveledDistance = 0f;
     private bool movingUp = true;
     private bool movingLeft = true;
+    private bool isKilled = false;
 
     // Start is called before the first frame update
     void Start()
@@ -82,11 +83,14 @@ public class TrackingDroneBehavior : MonoBehaviour
     // Creates laser bullet projectiles
     private void RangedAttack()
     {
-        // Instantiate the projectile GameObject
-        GameObject newProjectile = Instantiate(projectile.gameObject, projectileSource.position, transform.rotation);
+        if (!isKilled)
+        {
+            // Instantiate the projectile GameObject
+            GameObject newProjectile = Instantiate(projectile.gameObject, projectileSource.position, transform.rotation);
 
-        // Set the parent of the new projectile to this drone
-        newProjectile.transform.parent = transform;
+            // Set the parent of the new projectile to this drone
+            newProjectile.transform.parent = transform;
+        }
     }
 
     // Sequence of events for when enemy is destroyed
@@ -107,6 +111,7 @@ public class TrackingDroneBehavior : MonoBehaviour
             // Kill drone if dashed into
             if (playerScript.isDashing)
             {
+                isKilled = true;
                 Physics2D.IgnoreCollision(gameObject.GetComponent<Collider2D>(), collision.collider, true); // Disable collisions with player
                 gameObject.GetComponent<SpriteRenderer>().color = Color.red; // Change enemy colour to red
                 Invoke("DestroySequence", 0.25f);

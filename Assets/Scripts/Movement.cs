@@ -50,10 +50,14 @@ public class Movement : MonoBehaviour
         Move(moveInput);
         Jump();
 
-        if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
+        if (SceneManager.GetActiveScene().name != "Level1") // Unlock dash after level 1
         {
-            StartCoroutine(Dash());
+            if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
+            {
+                StartCoroutine(Dash());
+            }
         }
+
 
         // Flip the player sprite based on movement direction
         if (moveInput > 0)
@@ -76,12 +80,25 @@ public class Movement : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (isGrounded || jumpCount < 2)
+            if (SceneManager.GetActiveScene().name == "Level1") 
             {
-                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
-                isGrounded = false;
-                jumpCount++;
+                if (isGrounded || jumpCount < 1)
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                    isGrounded = false;
+                    jumpCount++;
+                }
             }
+            else // Unlock double jump after level 1
+            {
+                if (isGrounded || jumpCount < 2)
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                    isGrounded = false;
+                    jumpCount++;
+                }
+            }
+
         }
     }
     public void Die()
