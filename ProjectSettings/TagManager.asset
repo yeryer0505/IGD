@@ -6,12 +6,10 @@ TagManager:
   tags:
   - Ground
   - Ladder
-  - MobHitbox
-  - Coin
-  - Mob
-  - Projectile
-  - Platform
   - Enemy
+  - Projectile
+  - Coin
+  - Platform
   layers:
   - Default
   - TransparentFX
@@ -19,7 +17,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Foreground
   - 
   - 
   - 
@@ -47,20 +45,20 @@ TagManager:
   - 
   m_SortingLayers:
   - name: Background
-    uniqueID: 121197337
+    uniqueID: 345378761
     locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
   - name: Ground
-    uniqueID: 1325893761
+    uniqueID: 3588493567
     locked: 0
   - name: Mobs
-    uniqueID: 1662873007
+    uniqueID: 3434898757
     locked: 0
   - name: Player
-    uniqueID: 2073552391
+    uniqueID: 2999924443
     locked: 0
-  - name: Foreground
-    uniqueID: 2344987083
+  - name: Forground
+    uniqueID: 164874899
     locked: 0

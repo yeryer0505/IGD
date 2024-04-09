@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7483687547028850924}
   - component: {fileID: 7728417045459939340}
-  - component: {fileID: 2513114078653484904}
+  - component: {fileID: 4261207055546777550}
   m_Layer: 0
   m_Name: back
   m_TagString: Untagged
@@ -80,13 +80,13 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 30, y: 2.4}
+  m_Size: {x: 9.5, y: 2.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2513114078653484904
+--- !u!114 &4261207055546777550
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -95,11 +95,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 505193732834929739}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be94cc7f1014cbf47bdc18265c31c41d, type: 3}
+  m_Script: {fileID: 11500000, guid: fa042b84d50458b46b64e501ac3fd7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  camera: {fileID: 0}
-  parallaxEffect: 0.6
+  horizontalSpeed: 0.5
+  verticalSpeed: 0.1
 --- !u!1 &1527982247756891582
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,7 +110,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7503542317202956005}
   - component: {fileID: 5990583496457627356}
-  - component: {fileID: 3500921875491175524}
+  - component: {fileID: 3500634278094098746}
   m_Layer: 0
   m_Name: mid-layer
   m_TagString: Untagged
@@ -180,13 +180,13 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 47.10943, y: 2.4}
+  m_Size: {x: 15, y: 2.4}
   m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
+  m_SpriteTileMode: 1
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3500921875491175524
+--- !u!114 &3500634278094098746
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -195,11 +195,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1527982247756891582}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be94cc7f1014cbf47bdc18265c31c41d, type: 3}
+  m_Script: {fileID: 11500000, guid: fa042b84d50458b46b64e501ac3fd7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  camera: {fileID: 0}
-  parallaxEffect: 0.2
+  horizontalSpeed: 0.5
+  verticalSpeed: 0.1
 --- !u!1 &1634831355840706188
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,9 +312,9 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 47.10943, y: 0.5830677}
+  m_Size: {x: 15, y: 0.5830677}
   m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
+  m_SpriteTileMode: 1
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
@@ -396,7 +396,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 30, y: 2.4}
+  m_Size: {x: 9.5, y: 2.4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -412,7 +412,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6710635735551572792}
   - component: {fileID: 7681157717729395525}
-  - component: {fileID: 3982744062860390260}
+  - component: {fileID: 580064507487910600}
   m_Layer: 0
   m_Name: far-structures
   m_TagString: Untagged
@@ -429,7 +429,7 @@ Transform:
   m_GameObject: {fileID: 8135493283593176862}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 39.4315, y: 6.59, z: 12}
+  m_LocalPosition: {x: 50, y: 6.59, z: 12}
   m_LocalScale: {x: 10, y: 10, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -481,13 +481,13 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 31.45969, y: 2.4}
-  m_AdaptiveModeThreshold: 0.733
-  m_SpriteTileMode: 0
+  m_Size: {x: 11, y: 2.4}
+  m_AdaptiveModeThreshold: 0.51
+  m_SpriteTileMode: 1
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3982744062860390260
+--- !u!114 &580064507487910600
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -496,8 +496,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 8135493283593176862}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be94cc7f1014cbf47bdc18265c31c41d, type: 3}
+  m_Script: {fileID: 11500000, guid: fa042b84d50458b46b64e501ac3fd7fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  camera: {fileID: 0}
-  parallaxEffect: 0.4
+  horizontalSpeed: 0.5
+  verticalSpeed: 0.1
